@@ -16,6 +16,12 @@ let package = Package(
     ],
     targets: [
         .target(name: "RunWithCore"),
-        .testTarget(name: "RunWithCoreTests", dependencies: ["RunWithCore"]),
+        // Fixtures are read from disk by path, not through Bundle.module, so
+        // that replaying a recorded run works the same on Linux and in Xcode.
+        .testTarget(
+            name: "RunWithCoreTests",
+            dependencies: ["RunWithCore"],
+            exclude: ["Fixtures"]
+        ),
     ]
 )

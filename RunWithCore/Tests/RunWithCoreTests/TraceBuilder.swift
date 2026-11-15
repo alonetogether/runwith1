@@ -15,7 +15,7 @@ struct TraceBuilder {
 
     /// Emit samples at `everyMS` for `seconds`, at a fixed cadence and speed.
     mutating func hold(
-        cadenceSPM: Double?,
+        cadenceSPM: Double? = nil,
         speedMPS: Double? = nil,
         seconds: Double,
         everyMS: Int64 = 1000
@@ -30,6 +30,24 @@ struct TraceBuilder {
             ))
             cursorMS += everyMS
         }
+    }
+
+    /// Emit one sample and advance. For the cases where a single observation at
+    /// a known moment is the point — a belt speed typed in once, a lone stray
+    /// GPS fix.
+    mutating func one(
+        cadenceSPM: Double? = nil,
+        speedMPS: Double? = nil,
+        source: SampleSource? = nil,
+        thenAdvanceMS advance: Int64 = 1000
+    ) {
+        samples.append(ObservedSample(
+            t: RunTime(ms: cursorMS),
+            source: source ?? self.source,
+            cadenceSPM: cadenceSPM,
+            speedMPS: speedMPS
+        ))
+        cursorMS += advance
     }
 
     /// Let time pass with no observations at all — a sensor dropout, or an app
@@ -64,7 +82,12 @@ extension TraceReplay.Result {
 
     var transitionSummary: String {
         transitions
-            .map { "\($0.t.ms)ms \($0.from.rawValue)->\($0.to.rawValue) Δ\(String(format: "%.3f", $0.deltaPct))" }
+            .map {
+                let delta = $0.deltaPct.map { String(format: "%.3f", $0) } ?? "nil"
+                let kind = $0.indexKind?.rawValue ?? "none"
+                let cadence = $0.cadenceSPM.map { String(format: "%.1f", $0) } ?? "nil"
+                return "\($0.t.ms)ms \($0.from.rawValue)->\($0.to.rawValue) Δ\(delta) via \(kind) cad=\(cadence)"
+            }
             .joined(separator: "\n")
     }
 }

@@ -99,9 +99,21 @@ public struct EffortConfig: Sendable, Codable, Equatable {
     public var stoppedEnterSPM: Double
     public var stoppedExitSPM: Double
 
-    /// With no sample for longer than this, cadence is treated as decaying
-    /// rather than held. See `EffortEngine.effectiveCadence`.
+    /// With no cadence observation for longer than this, cadence becomes
+    /// unknown rather than held.
     public var cadenceStaleMS: Int64
+
+    /// The same for speed, and deliberately longer.
+    ///
+    /// GPS fixes arrive intermittently outdoors, and at 1.5s a normal gap
+    /// between fixes made a sustained slowdown invisible — speed went unknown,
+    /// which the model reads as "no claim", which classifies as `steady`. Five
+    /// seconds covers ordinary intermittency. It is a guess, like every other
+    /// constant here.
+    ///
+    /// A belt speed typed in by hand ignores this entirely: see
+    /// `SampleSource.manualTreadmill`.
+    public var speedStaleMS: Int64
 
     /// Weight given to a new reading when smoothing. 0.3 matches the prototype.
     public var smoothingAlpha: Double
@@ -125,6 +137,7 @@ public struct EffortConfig: Sendable, Codable, Equatable {
         stoppedEnterSPM: 20,
         stoppedExitSPM: 30,
         cadenceStaleMS: 1500,
+        speedStaleMS: 5000,
         smoothingAlpha: 0.3,
         cadenceBands: EffortBands(dropEnter: -0.06, dropExit: -0.03, surgeEnter: 0.06, surgeExit: 0.03),
         speedBands: EffortBands(dropEnter: -0.06, dropExit: -0.03, surgeEnter: 0.06, surgeExit: 0.03),
@@ -138,6 +151,7 @@ public struct EffortConfig: Sendable, Codable, Equatable {
         stoppedEnterSPM: Double,
         stoppedExitSPM: Double,
         cadenceStaleMS: Int64,
+        speedStaleMS: Int64,
         smoothingAlpha: Double,
         cadenceBands: EffortBands,
         speedBands: EffortBands,
@@ -149,6 +163,7 @@ public struct EffortConfig: Sendable, Codable, Equatable {
         self.stoppedEnterSPM = stoppedEnterSPM
         self.stoppedExitSPM = stoppedExitSPM
         self.cadenceStaleMS = cadenceStaleMS
+        self.speedStaleMS = speedStaleMS
         self.smoothingAlpha = smoothingAlpha
         self.cadenceBands = cadenceBands
         self.speedBands = speedBands
@@ -157,13 +172,30 @@ public struct EffortConfig: Sendable, Codable, Equatable {
 }
 
 /// The reference point a run is judged against, once enough of it has happened.
+///
+/// Both quantities are kept, not just the preferred one. A run that starts
+/// outdoors with GPS and loses it, or a treadmill run where the belt speed is
+/// typed once and the pedometer streams, needs to fall back to the other
+/// measurement mid-run — and comparing a cadence reading against a speed
+/// baseline is nonsense, so the other baseline has to exist.
 public struct EffortBaseline: Sendable, Codable, Equatable {
-    public var kind: EffortIndexKind
-    /// Median of the index over the baseline window. Median, not mean, so one
-    /// traffic light does not move it.
-    public var value: Double
-    public var sampleCount: Int
+    /// Median of speed observations in the window, when enough arrived.
+    public var speed: Double?
+    /// Median of cadence observations in the window, when any arrived.
+    public var cadence: Double?
+
+    public var speedSampleCount: Int
+    public var cadenceSampleCount: Int
     public var lockedAt: RunTime
+
+    /// Which measurement the window argued for. The model still prefers
+    /// whichever is *currently* available; this records what it would choose
+    /// given both.
+    public var preferredKind: EffortIndexKind
+
+    public func value(for kind: EffortIndexKind) -> Double? {
+        kind == .speed ? speed : cadence
+    }
 }
 
 /// Everything the model concluded at one moment. All of it derived — none of it
@@ -180,25 +212,39 @@ public struct EffortReading: Sendable, Codable, Equatable {
     public var windowStart: RunTime
 
     public var state: EffortState
-    public var indexKind: EffortIndexKind
 
-    /// Smoothed cadence in steps per minute. Derived from observations, decayed
-    /// when observations stopped arriving.
-    public var cadenceSPM: Double
+    /// Which measurement is driving the model right now, or `nil` when neither
+    /// is currently available.
+    public var indexKind: EffortIndexKind?
 
-    /// Smoothed speed, when any was ever observed.
+    /// Smoothed cadence in steps per minute, or `nil` when no cadence
+    /// observation has arrived recently enough to stand behind.
+    ///
+    /// Optional rather than decayed-to-zero. Silence from a sensor means the
+    /// cadence is unknown, not that the runner stopped — inferring a stop from
+    /// a dropout would be the model inventing an observation.
+    public var cadenceSPM: Double?
+
+    /// Smoothed speed, when a recent observation supports one.
     public var speedMPS: Double?
 
     /// speed ÷ steps-per-second. The measure that actually separated jogging
     /// from sprinting in synthetic calibration, where cadence alone did not.
+    ///
+    /// Present only when *both* inputs are currently observed. Dividing a live
+    /// speed by a stale cadence produces a number with no physical meaning.
     public var stepLengthM: Double?
 
-    /// The value being classified — speed or cadence, per `indexKind`.
-    public var effortIndex: Double
+    /// The value being classified, per `indexKind`. `nil` when no measurement
+    /// is available to classify.
+    public var effortIndex: Double?
 
-    /// Deviation of `effortIndex` from baseline, as a fraction. Zero until a
-    /// baseline exists.
-    public var deltaPct: Double
+    /// Deviation of `effortIndex` from baseline, as a fraction.
+    ///
+    /// `nil` means "no claim" — before a baseline exists, or while the indexed
+    /// measurement is unavailable. Distinct from `0`, which is the positive
+    /// claim that the runner is exactly on their baseline.
+    public var deltaPct: Double?
 
     public var baseline: EffortBaseline?
 
@@ -214,12 +260,16 @@ public struct EffortReading: Sendable, Codable, Equatable {
 }
 
 /// A committed change of state, and the evidence it was committed on.
+///
+/// The evidence fields are optional for the same reason the reading's are: a
+/// transition into `stopped` on a dead speed sensor must not record "effort
+/// index 3.0 m/s, deviation 0%" as its justification.
 public struct EffortTransition: Sendable, Codable, Equatable {
     public var t: RunTime
     public var from: EffortState
     public var to: EffortState
-    public var indexKind: EffortIndexKind
-    public var effortIndex: Double
-    public var deltaPct: Double
-    public var cadenceSPM: Double
+    public var indexKind: EffortIndexKind?
+    public var effortIndex: Double?
+    public var deltaPct: Double?
+    public var cadenceSPM: Double?
 }

@@ -27,6 +27,11 @@ inside the model. Observed readings and derived conclusions are separate types a
 the central claim of the product is that a body did the work, and that claim is only as strong
 as being able to tell a measurement from a guess.
 
+So the model's derived fields are optional, and `nil` means **no claim** — distinct from a
+zero, which is the positive assertion that a runner is standing still or exactly on their
+baseline. Six bugs were found hiding in the gap between those two, each one a confident wrong
+number rather than visible breakage; `notes/` has the autopsies.
+
 The iOS app layer — screens, sensors, persistence, signing — needs Xcode and is not here yet.
 
 ## Three prototypes, tested separately
