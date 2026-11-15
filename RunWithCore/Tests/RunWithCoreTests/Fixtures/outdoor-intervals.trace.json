@@ -1,0 +1,2719 @@
+{
+  "schema": "runwith.trace.v1",
+  "recorded_at": "2026-11-15T09:12:00Z",
+  "device": "synthetic (gen_trace.py)",
+  "environment": "synthetic",
+  "notes": "Outdoor-shaped interval run: easy, slow, recover, surge, stop, resume. Generated, not run \u2014 replace with a real recording when one exists.",
+  "samples": [
+    {
+      "t_ms": 0,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 0,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 1000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 1000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 2000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 2000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 3000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 3000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 4000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 4000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 5000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 5000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 6000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 6000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 7000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 7000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 8000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 8000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 9000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 9000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 10000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 10000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 11000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 11000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 12000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 12000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 13000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 13000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 14000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 14000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 15000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 15000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 16000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 16000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 17000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 17000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 18000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 18000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 19000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 19000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 20000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 20000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 21000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 21000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 22000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 22000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 23000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 23000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 24000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 24000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 25000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 25000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 26000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 26000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 27000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 27000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 28000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 28000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 29000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 29000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 30000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 30000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 31000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 31000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 32000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 32000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 33000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 33000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 34000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 34000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 35000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 35000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 36000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 36000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 37000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 37000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 38000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 38000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 39000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 39000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 40000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 40000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 41000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 41000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 42000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 42000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 43000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 43000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 44000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 44000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 45000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 45000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 46000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 46000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 47000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 47000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 48000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 48000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 49000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 49000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 50000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 50000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 51000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 51000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 52000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 52000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 53000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 53000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 54000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 54000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 55000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 55000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 56000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 56000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 57000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 57000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 58000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 58000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 59000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 59000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 60000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 60000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 61000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 61000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 62000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 62000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 63000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 63000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 64000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 64000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 65000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 65000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 66000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 66000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 67000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 67000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 68000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 68000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 69000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 69000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 70000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 70000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 71000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 71000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 72000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 72000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 73000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 73000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 74000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 74000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 75000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 75000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 76000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 76000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 77000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 77000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 78000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 78000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 79000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 79000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 80000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 80000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 81000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 81000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 82000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 82000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 83000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 83000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 84000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 84000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 85000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 85000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 86000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 86000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 87000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 87000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 88000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 88000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 89000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 89000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 90000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 90000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 91000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 91000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 92000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 92000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 93000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 93000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 94000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 94000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 95000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 95000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 96000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 96000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 97000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 97000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 98000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 98000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 99000,
+      "source": "pedometer",
+      "cadence_spm": 168
+    },
+    {
+      "t_ms": 99000,
+      "source": "location",
+      "speed_mps": 2.6,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 100000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 100000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 101000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 101000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 102000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 102000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 103000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 103000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 104000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 104000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 105000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 105000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 106000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 106000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 107000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 107000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 108000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 108000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 109000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 109000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 110000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 110000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 111000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 111000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 112000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 112000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 113000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 113000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 114000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 114000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 115000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 115000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 116000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 116000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 117000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 117000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 118000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 118000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 119000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 119000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 120000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 120000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 121000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 121000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 122000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 122000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 123000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 123000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 124000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 124000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 125000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 125000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 126000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 126000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 127000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 127000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 128000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 128000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 129000,
+      "source": "pedometer",
+      "cadence_spm": 148
+    },
+    {
+      "t_ms": 129000,
+      "source": "location",
+      "speed_mps": 2.05,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 130000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 130000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 131000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 131000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 132000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 132000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 133000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 133000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 134000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 134000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 135000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 135000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 136000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 136000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 137000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 137000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 138000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 138000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 139000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 139000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 140000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 140000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 141000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 141000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 142000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 142000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 143000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 143000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 144000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 144000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 145000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 145000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 146000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 146000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 147000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 147000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 148000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 148000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 149000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 149000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 150000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 150000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 151000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 151000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 152000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 152000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 153000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 153000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 154000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 154000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 155000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 155000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 156000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 156000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 157000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 157000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 158000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 158000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 159000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 159000,
+      "source": "location",
+      "speed_mps": 2.65,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 160000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 160000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 161000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 161000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 162000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 162000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 163000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 163000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 164000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 164000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 165000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 165000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 166000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 166000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 167000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 167000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 168000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 168000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 169000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 169000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 170000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 170000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 171000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 171000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 172000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 172000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 173000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 173000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 174000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 174000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 175000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 175000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 176000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 176000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 177000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 177000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 178000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 178000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 179000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 179000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 180000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 180000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 181000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 181000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 182000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 182000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 183000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 183000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 184000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 184000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 185000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 185000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 186000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 186000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 187000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 187000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 188000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 188000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 189000,
+      "source": "pedometer",
+      "cadence_spm": 193
+    },
+    {
+      "t_ms": 189000,
+      "source": "location",
+      "speed_mps": 4.1,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 190000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 191000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 192000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 193000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 194000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 195000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 196000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 197000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 198000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 199000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 200000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 201000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 202000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 203000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 204000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 205000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 206000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 207000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 208000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 209000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 210000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 211000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 212000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 213000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 214000,
+      "source": "pedometer",
+      "cadence_spm": 0
+    },
+    {
+      "t_ms": 215000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 215000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 216000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 216000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 217000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 217000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 218000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 218000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 219000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 219000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 220000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 220000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 221000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 221000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 222000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 222000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 223000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 223000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 224000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 224000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 225000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 225000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 226000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 226000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 227000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 227000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 228000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 228000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 229000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 229000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 230000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 230000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 231000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 231000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 232000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 232000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 233000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 233000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 234000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 234000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 235000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 235000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 236000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 236000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 237000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 237000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 238000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 238000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 239000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 239000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 240000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 240000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 241000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 241000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 242000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 242000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 243000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 243000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 244000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 244000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 245000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 245000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 246000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 246000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 247000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 247000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 248000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 248000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 249000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 249000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 250000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 250000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 251000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 251000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 252000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 252000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 253000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 253000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 254000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 254000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 255000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 255000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 256000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 256000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 257000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 257000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 258000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 258000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    },
+    {
+      "t_ms": 259000,
+      "source": "pedometer",
+      "cadence_spm": 170
+    },
+    {
+      "t_ms": 259000,
+      "source": "location",
+      "speed_mps": 2.68,
+      "speed_accuracy_mps": 0.6
+    }
+  ]
+}

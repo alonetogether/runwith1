@@ -4,6 +4,31 @@
 
 A platform for channeling the delight that lives behind screens into a reason to move the body.
 
+## The native core
+
+[`RunWithCore/`](RunWithCore/) is the domain core of the iOS app: the effort model, the
+calibration protocol, and the trace format. It is a plain Swift package with **no platform
+imports** — no CoreMotion, no CoreLocation, no SwiftUI — which is why it builds and tests on
+anything, Linux included:
+
+```bash
+cd RunWithCore && swift test
+```
+
+That constraint is load-bearing rather than tidiness. Tuning effort thresholds by going
+outside and running is an iteration loop measured in days; the suite replays a recorded
+four-minute run fifty times in under a second. Build the instrument, then the thing it
+measures. See [`notes/core-tests-run-without-a-mac.md`](notes/core-tests-run-without-a-mac.md)
+for getting a toolchain in a fresh session, and what this does and does not prove.
+
+The three sensor producers that matter — live `CMPedometer`, a replayed trace, a belt speed
+typed in by hand — all become the same `ObservedSample`, so none of them gets a special case
+inside the model. Observed readings and derived conclusions are separate types and never mix;
+the central claim of the product is that a body did the work, and that claim is only as strong
+as being able to tell a measurement from a guess.
+
+The iOS app layer — screens, sensors, persistence, signing — needs Xcode and is not here yet.
+
 ## Three prototypes, tested separately
 
 Each file is standalone, dependency-free, and isolates **one** unknown. They are deliberately
