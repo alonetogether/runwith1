@@ -20,6 +20,10 @@ public enum TraceEnvironment: String, Sendable, Codable {
 }
 
 public struct RunTrace: Sendable, Codable {
+    /// Still v1 after the altitude fields were added to `ObservedSample`.
+    /// Adding optional fields is compatible in both directions — old traces
+    /// decode with the new fields absent, and older readers ignore keys they do
+    /// not know. The version changes when an existing field changes meaning.
     public static let currentSchema = "runwith.trace.v1"
 
     public var schema: String

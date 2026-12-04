@@ -75,6 +75,92 @@ struct TraceFixtureTests {
     }
 }
 
+@Suite("Altitude observations")
+struct AltitudeTests {
+
+    /// Shaped as a recorder would write it: barometer and GPS as separate
+    /// samples, each carrying only what its own sensor reported.
+    private static let traceJSON = """
+    {
+      "schema": "runwith.trace.v1",
+      "recorded_at": "2026-12-04T07:30:00Z",
+      "environment": "outdoor",
+      "samples": [
+        { "t_ms": 0, "source": "pedometer", "cadence_spm": 168 },
+        { "t_ms": 0, "source": "altimeter", "relative_altitude_m": 0.0, "pressure_kpa": 101.32 },
+        { "t_ms": 0, "source": "location", "speed_mps": 2.6, "altitude_m": 41.0, "altitude_accuracy_m": 8.0 },
+        { "t_ms": 1000, "source": "altimeter", "relative_altitude_m": 0.4, "pressure_kpa": 101.31 },
+        { "t_ms": 2000, "source": "altimeter", "relative_altitude_m": -1.2, "pressure_kpa": 101.33 }
+      ]
+    }
+    """
+
+    @Test("Altitude fields decode from a recorded trace")
+    func altitudeDecodes() throws {
+        let trace = try RunTrace.decode(from: Data(Self.traceJSON.utf8))
+
+        let barometer = trace.samples.filter { $0.source == .altimeter }
+        #expect(barometer.map(\.relativeAltitudeM) == [0.0, 0.4, -1.2])
+        #expect(barometer.first?.pressureKPa == 101.32)
+        // The barometer says nothing about height above sea level.
+        #expect(barometer.allSatisfy { $0.altitudeM == nil })
+
+        let fix = try #require(trace.samples.first { $0.source == .location })
+        #expect(fix.altitudeM == 41.0)
+        #expect(fix.altitudeAccuracyM == 8.0)
+        // And GPS says nothing about relative altitude. The two are different
+        // facts and must not leak into each other's fields.
+        #expect(fix.relativeAltitudeM == nil)
+    }
+
+    @Test("Altitude survives a round trip, including a descent")
+    func altitudeRoundTrips() throws {
+        let original = try RunTrace.decode(from: Data(Self.traceJSON.utf8))
+        let again = try RunTrace.decode(from: try original.encoded())
+        #expect(again.samples == original.samples)
+    }
+
+    @Test("A trace recorded before altitude existed still decodes")
+    func olderTracesStillDecode() throws {
+        let trace = try RunTrace.decode(from: try fixture("outdoor-intervals.trace.json"))
+        #expect(trace.samples.allSatisfy { $0.relativeAltitudeM == nil && $0.altitudeM == nil })
+    }
+
+    /// The promise made when these fields were added: recording altitude has no
+    /// effect on the effort model. Interleaving barometer samples adds update
+    /// calls between the others, so this is worth proving rather than assuming.
+    @Test("Recording altitude does not change what the effort model concludes")
+    func altitudeDoesNotAffectEffort() throws {
+        let plain = try RunTrace.decode(from: try fixture("outdoor-intervals.trace.json"))
+
+        var withAltitude = plain
+        var climbing: [ObservedSample] = []
+        for sample in plain.samples {
+            climbing.append(sample)
+            if sample.source == .pedometer {
+                // Offset by 300ms so the barometer lands between other samples
+                // and ticks rather than conveniently on top of them.
+                climbing.append(ObservedSample(
+                    t: sample.t.adding(ms: 300),
+                    source: .altimeter,
+                    relativeAltitudeM: Double(sample.t.ms) / 10_000,
+                    pressureKPa: 101.3
+                ))
+            }
+        }
+        withAltitude.samples = climbing.sorted { $0.t < $1.t }
+
+        let a = TraceReplay.run(plain)
+        let b = TraceReplay.run(withAltitude)
+
+        #expect(a.stateSequence == b.stateSequence)
+        #expect(a.readings.last?.baseline == b.readings.last?.baseline)
+        #expect(a.readings.last?.stoppedMS == b.readings.last?.stoppedMS)
+        #expect(a.transitions.map(\.t) == b.transitions.map(\.t),
+                "altitude samples moved a transition:\n\(b.transitionSummary)")
+    }
+}
+
 @Suite("Calibration schema v1")
 struct CalibrationSchemaTests {
 

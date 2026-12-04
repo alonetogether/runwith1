@@ -16,6 +16,9 @@ public enum SampleSource: String, Sendable, Codable, CaseIterable {
     case location
     /// A belt speed the runner typed in. The only ground truth that exists indoors.
     case manualTreadmill
+    /// `CMAltimeter`, the barometric pressure sensor. A separate sensor from
+    /// GPS with its own validity, so its readings arrive as their own samples.
+    case altimeter
     /// A recorded trace being replayed in a test.
     case replay
 }
@@ -47,6 +50,42 @@ public struct ObservedSample: Sendable, Codable, Equatable {
     /// unused for now so that stored runs can later be filtered on it.
     public var speedAccuracyMPS: Double?
 
+    // MARK: Altitude
+    //
+    // Nothing in this build reads these. They are recorded because they cannot
+    // be recovered afterwards: a run logged without them is permanently flat,
+    // and no later feature can enrich it. The two altitudes below are different
+    // facts and are deliberately not merged.
+
+    /// Metres gained or lost since the altimeter started, from the barometric
+    /// sensor. **Not** height above sea level.
+    ///
+    /// This is the good signal for an elevation profile within a single run —
+    /// far more precise than GPS altitude, which is typically several times
+    /// worse vertically than horizontally. It drifts with weather over hours,
+    /// which is why it is relative and why `pressureKPa` is kept beside it.
+    ///
+    /// Relative to wherever the altimeter began, which is only the start of the
+    /// run if the platform adapter starts them together. It must.
+    public var relativeAltitudeM: Double?
+
+    /// Barometric pressure in kilopascals, as reported.
+    ///
+    /// The rawest form of the observation — `relativeAltitudeM` is the
+    /// platform's derivation from this. Kept so that a better altitude model,
+    /// or a weather-drift correction, can be applied to old runs later.
+    public var pressureKPa: Double?
+
+    /// Height above sea level in metres, from GPS or from an absolute altimeter
+    /// on hardware that has one. Coarse; useful for placing a run, not for
+    /// profiling one.
+    public var altitudeM: Double?
+
+    /// Platform-reported vertical accuracy for `altitudeM`. Negative values mean
+    /// the reading is invalid and must be mapped to `nil` at the platform edge
+    /// rather than passed through.
+    public var altitudeAccuracyM: Double?
+
     public init(
         t: RunTime,
         source: SampleSource,
@@ -54,7 +93,11 @@ public struct ObservedSample: Sendable, Codable, Equatable {
         speedMPS: Double? = nil,
         distanceM: Double? = nil,
         stepCount: Int? = nil,
-        speedAccuracyMPS: Double? = nil
+        speedAccuracyMPS: Double? = nil,
+        relativeAltitudeM: Double? = nil,
+        pressureKPa: Double? = nil,
+        altitudeM: Double? = nil,
+        altitudeAccuracyM: Double? = nil
     ) {
         self.t = t
         self.source = source
@@ -63,6 +106,10 @@ public struct ObservedSample: Sendable, Codable, Equatable {
         self.distanceM = distanceM
         self.stepCount = stepCount
         self.speedAccuracyMPS = speedAccuracyMPS
+        self.relativeAltitudeM = relativeAltitudeM
+        self.pressureKPa = pressureKPa
+        self.altitudeM = altitudeM
+        self.altitudeAccuracyM = altitudeAccuracyM
     }
 
     enum CodingKeys: String, CodingKey {
@@ -73,6 +120,10 @@ public struct ObservedSample: Sendable, Codable, Equatable {
         case distanceM = "distance_m"
         case stepCount = "step_count"
         case speedAccuracyMPS = "speed_accuracy_mps"
+        case relativeAltitudeM = "relative_altitude_m"
+        case pressureKPa = "pressure_kpa"
+        case altitudeM = "altitude_m"
+        case altitudeAccuracyM = "altitude_accuracy_m"
     }
 
     // t_ms is a bare integer in the trace format, not a nested object.
@@ -85,6 +136,10 @@ public struct ObservedSample: Sendable, Codable, Equatable {
         self.distanceM = try c.decodeIfPresent(Double.self, forKey: .distanceM)
         self.stepCount = try c.decodeIfPresent(Int.self, forKey: .stepCount)
         self.speedAccuracyMPS = try c.decodeIfPresent(Double.self, forKey: .speedAccuracyMPS)
+        self.relativeAltitudeM = try c.decodeIfPresent(Double.self, forKey: .relativeAltitudeM)
+        self.pressureKPa = try c.decodeIfPresent(Double.self, forKey: .pressureKPa)
+        self.altitudeM = try c.decodeIfPresent(Double.self, forKey: .altitudeM)
+        self.altitudeAccuracyM = try c.decodeIfPresent(Double.self, forKey: .altitudeAccuracyM)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -96,5 +151,9 @@ public struct ObservedSample: Sendable, Codable, Equatable {
         try c.encodeIfPresent(distanceM, forKey: .distanceM)
         try c.encodeIfPresent(stepCount, forKey: .stepCount)
         try c.encodeIfPresent(speedAccuracyMPS, forKey: .speedAccuracyMPS)
+        try c.encodeIfPresent(relativeAltitudeM, forKey: .relativeAltitudeM)
+        try c.encodeIfPresent(pressureKPa, forKey: .pressureKPa)
+        try c.encodeIfPresent(altitudeM, forKey: .altitudeM)
+        try c.encodeIfPresent(altitudeAccuracyM, forKey: .altitudeAccuracyM)
     }
 }
