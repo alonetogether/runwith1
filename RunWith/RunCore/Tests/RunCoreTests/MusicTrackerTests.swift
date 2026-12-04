@@ -183,6 +183,42 @@ final class MusicTrackerTests: XCTestCase {
         XCTAssertEqual(run.music[0].end, .lost)
     }
 
+    // MARK: Poll log
+
+    func testEveryPollIsKeptInARawStreamWhateverItSaw() throws {
+        var b = RunBuilder(startedAt: start)
+        b.addMusicPoll(MusicPoll(latencyMs: 180, httpStatus: 200, errorCode: nil, sawTrack: true),
+                       source: "spotify", at: start.addingTimeInterval(0.7))
+        b.addMusicPoll(MusicPoll(latencyMs: 240, httpStatus: 204, errorCode: nil, sawTrack: false),
+                       source: "spotify", at: start.addingTimeInterval(11.1))
+        b.addMusicPoll(MusicPoll(latencyMs: 15_000, httpStatus: nil, errorCode: -1001, sawTrack: false),
+                       source: "spotify", at: start.addingTimeInterval(36.1))
+        let run = b.finish(at: start.addingTimeInterval(60))
+
+        let polls = try XCTUnwrap(run.rawStreams["spotify_polls"])
+        XCTAssertEqual(polls.source, "spotify")
+        XCTAssertEqual(polls.fields, ["t_ms", "latency_ms", "http_status", "error_code", "saw_track"])
+        XCTAssertEqual(polls.samples, [[700, 180, 200, nil, 1],
+                                       [11_100, 240, 204, nil, 0],
+                                       [36_100, 15_000, nil, -1001, 0]])
+        XCTAssertTrue(run.music.isEmpty)                     // a poll is not a sighting
+
+        let again = try Run.fromJSON(run.jsonData())
+        XCTAssertEqual(again.rawStreams["spotify_polls"], polls)
+    }
+
+    func testPollsSurviveACheckpointAndARunWithoutPollsHasNoStream() throws {
+        var b = RunBuilder(startedAt: start)
+        XCTAssertNil(b.finish(at: start.addingTimeInterval(10)).rawStreams["spotify_polls"])
+
+        b.addMusicPoll(MusicPoll(latencyMs: 200, httpStatus: 204, errorCode: nil, sawTrack: false),
+                       source: "spotify", at: start.addingTimeInterval(5))
+        var restored = try JSONDecoder().decode(RunBuilder.self, from: JSONEncoder().encode(b))
+        restored.addMusicPoll(MusicPoll(latencyMs: 210, httpStatus: 200, errorCode: nil, sawTrack: true),
+                              source: "spotify", at: start.addingTimeInterval(15))
+        XCTAssertEqual(restored.finish(at: start.addingTimeInterval(20)).rawStreams["spotify_polls"]?.samples.count, 2)
+    }
+
     func testRecordingGapClosesOpenSongAsLostWhereLastSeen() {
         var b = RunBuilder(startedAt: start)
         see(&b, "A", at: 0, p: 0)
@@ -238,6 +274,7 @@ final class MusicTrackerTests: XCTestCase {
         b.addMusic(title: "Old", artist: "Build", source: "apple_music", at: start)
         var json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(b)) as! [String: Any]
         json.removeValue(forKey: "musicOpen")
+        json.removeValue(forKey: "musicPollsRaw")
         var music = json["music"] as! [[String: Any]]
         for k in ["started_t", "ended_t", "played_ms", "end", "timing_fidelity", "timing_method",
                   "artwork_url", "album_id", "artist_id", "sightings"] { music[0].removeValue(forKey: k) }

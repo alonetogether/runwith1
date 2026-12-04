@@ -31,6 +31,9 @@ final class SpotifyService: NSObject {
     /// Set by the recorder for the duration of a run: every poll's answer,
     /// with the moment it was received.
     var onObservation: ((MusicObservation, Date) -> Void)?
+    /// Set by the recorder for the duration of a run: how every request went,
+    /// answered or not, with the moment the answer or the failure arrived.
+    var onPoll: ((MusicPoll, Date) -> Void)?
     /// Polled every 10 s; start and end are estimated from the reported position.
     static let timing = MusicTiming(fidelity: .estimated, method: "spotify_poll_10s_progress")
     /// Artist id → first listed genre, so each artist costs one lookup per launch.
@@ -198,6 +201,8 @@ final class SpotifyService: NSObject {
 
     private func pollOnce(timeout: TimeInterval = 15) async {
         guard isConnected else { return }
+        let askedAt = Date()
+        var httpStatus: Int?
         do {
             let token = try await refreshIfNeeded()
             var req = URLRequest(url: URL(string: "https://api.spotify.com/v1/me/player/currently-playing?additional_types=track,episode")!)
@@ -207,10 +212,12 @@ final class SpotifyService: NSObject {
             // Stamped on receipt: the genre lookup below must not age the position.
             let seenAt = Date()
             let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
+            httpStatus = status
             if status == 204 {               // nothing playing
                 isPlaying = false
                 nowPlaying = nil
                 lastError = nil
+                reportPoll(askedAt: askedAt, answeredAt: seenAt, httpStatus: status, sawTrack: false)
                 if isLogging { onObservation?(.nothingPlaying, seenAt) }
                 return
             }
@@ -220,9 +227,11 @@ final class SpotifyService: NSObject {
             lastError = nil
             guard let item = body.item else {   // an ad, or a private session
                 nowPlaying = nil
+                reportPoll(askedAt: askedAt, answeredAt: seenAt, httpStatus: status, sawTrack: false)
                 if isLogging { onObservation?(.unknown, seenAt) }
                 return
             }
+            reportPoll(askedAt: askedAt, answeredAt: seenAt, httpStatus: status, sawTrack: true)
             var np = PlayingTrack(title: item.name,
                                 artist: item.artists?.map(\.name).joined(separator: ", ") ?? item.show?.name ?? "Unknown artist",
                                 album: item.album?.name ?? item.show?.name,
@@ -250,7 +259,17 @@ final class SpotifyService: NSObject {
         } catch {
             // Transient network trouble mid-run: keep the last known track, say so on the gear check.
             lastError = "Spotify unreachable: \(error.localizedDescription)"
+            // The failure is logged too: without it a blind stretch and a quiet player look the same.
+            if case SpotifyError.http(let refused, _) = error, httpStatus == nil { httpStatus = refused }
+            reportPoll(askedAt: askedAt, answeredAt: Date(), httpStatus: httpStatus,
+                       errorCode: (error as? URLError)?.code.rawValue, sawTrack: false)
         }
+    }
+
+    private func reportPoll(askedAt: Date, answeredAt: Date, httpStatus: Int?, errorCode: Int? = nil, sawTrack: Bool) {
+        guard isLogging else { return }
+        onPoll?(MusicPoll(latencyMs: Int(answeredAt.timeIntervalSince(askedAt) * 1000), httpStatus: httpStatus,
+                          errorCode: errorCode, sawTrack: sawTrack), answeredAt)
     }
 
     /// Spotify keeps genre on the artist, not the track. One call per artist, cached.

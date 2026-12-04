@@ -179,6 +179,36 @@ public enum MusicLog {
     }
 }
 
+// MARK: - Poll log: what the connector asked and what came back
+
+/// One request to a music service and how it went. Kept for every request,
+/// not only the ones that saw a song: the music log alone cannot tell "the
+/// service said nothing was playing" from "the request never got through",
+/// and on a real run capture was blind for more than half of ten minutes
+/// with nothing in the file to say which it was.
+public struct MusicPoll: Equatable, Sendable {
+    /// How long the request took, answered or not.
+    public var latencyMs: Int
+    /// The HTTP status, when the service answered at all.
+    public var httpStatus: Int?
+    /// The transport error code (a `URLError` code such as -1001 timed out,
+    /// -1009 offline), when no answer came.
+    public var errorCode: Int?
+    /// Whether the answer named a current track.
+    public var sawTrack: Bool
+
+    public init(latencyMs: Int, httpStatus: Int?, errorCode: Int?, sawTrack: Bool) {
+        self.latencyMs = latencyMs
+        self.httpStatus = httpStatus
+        self.errorCode = errorCode
+        self.sawTrack = sawTrack
+    }
+
+    /// Column names of the `<source>_polls` raw stream. `t_ms` is when the
+    /// answer or the failure arrived.
+    public static let fields = ["t_ms", "latency_ms", "http_status", "error_code", "saw_track"]
+}
+
 // MARK: - RunBuilder intake
 
 extension RunBuilder {
@@ -226,6 +256,14 @@ extension RunBuilder {
             }
         }
         musicOpen = open
+    }
+
+    /// Records one connector request in the `<source>_polls` raw stream.
+    public mutating func addMusicPoll(_ poll: MusicPoll, source: String, at date: Date) {
+        var all = musicPollsRaw ?? [:]
+        all[source, default: []].append([Double(runTimeMs(date)), Double(poll.latencyMs), poll.httpStatus.map(Double.init),
+                                         poll.errorCode.map(Double.init), poll.sawTrack ? 1 : 0])
+        musicPollsRaw = all
     }
 
     /// After a recording gap: open entries close as lost where they were last

@@ -213,6 +213,9 @@ final class RunRecorder {
         spotify.onObservation = { [weak self] obs, date in
             self?.observeMusic(obs, source: SpotifyService.sourceName, timing: SpotifyService.timing, at: date)
         }
+        spotify.onPoll = { [weak self] poll, date in
+            self?.builder?.addMusicPoll(poll, source: SpotifyService.sourceName, at: date)
+        }
 
         location.startRun()
         // Cumulative from the run's own start, so a resumed run keeps the steps taken during the gap.
@@ -387,6 +390,7 @@ final class RunRecorder {
             await spotify.finalPoll()
             spotify.stopLogging()
             spotify.onObservation = nil
+            spotify.onPoll = nil
             guard let b = builder else { isStopping = false; stopDate = nil; return }
             completeEffort()
             clearSprint()

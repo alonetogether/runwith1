@@ -223,6 +223,9 @@ public struct RunBuilder: Codable, Sendable {
     /// with a nil default so checkpoints from older builds still decode; a
     /// non-optional here would make recovery silently discard the run.
     var musicOpen: [String: Int]? = nil
+    /// Every request a music connector made during the run, by source, kept
+    /// whether or not it saw a song. Optional for the same reason as above.
+    var musicPollsRaw: [String: [[Double?]]]? = nil
 
     public init(id: UUID = UUID(), startedAt: Date, config: CleanerConfig = CleanerConfig(),
                 armedAt: Date? = nil, intent: Reported<RunIntent>? = nil) {
@@ -372,6 +375,10 @@ public struct RunBuilder: Codable, Sendable {
             streams["pedometer"] = RawStream(source: "pedometer", fidelity: .proxy,
                                              fields: ["t_ms", "steps", "distance_m", "pace_s_per_m", "cadence_steps_per_s"],
                                              samples: pedRaw)
+        }
+        for (source, rows) in musicPollsRaw ?? [:] where !rows.isEmpty {
+            streams["\(source)_polls"] = RawStream(source: source, fidelity: .measured,
+                                                   fields: MusicPoll.fields, samples: rows)
         }
         return Run(id: id, startedAt: startedAt, endedAt: end, durationMs: durationMs,
                    points: points, music: musicClosed(atRunMs: durationMs),
