@@ -268,6 +268,12 @@ public struct RunBuilder: Codable, Sendable {
     mutating func closeMusic(at i: Int, closeT: Int, cause: MusicLog.Cause) {
         MusicLog.close(&music[i], at: closeT, cause: cause)
     }
+    /// Undoes a close: the derived fields go back to unknown until it closes again.
+    mutating func reopenMusic(at i: Int) {
+        music[i].endedT = nil
+        music[i].playedMs = nil
+        music[i].end = nil
+    }
 
     @discardableResult
     public mutating func addFix(_ fix: LocationFix) -> CleanerVerdict {

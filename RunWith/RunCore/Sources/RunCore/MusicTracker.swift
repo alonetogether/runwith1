@@ -95,6 +95,24 @@ public enum MusicLog {
         return true
     }
 
+    /// A sighting that picks a closed entry back up: the player was reported
+    /// quiet, then the same track is playing again from where it had got to.
+    ///
+    /// "Nothing playing" is what the service says, not always what the
+    /// headphones were doing. On a real run Spotify answered 204 for stretches
+    /// while one song played straight through (the phone had dropped off the
+    /// network Spotify hears it on), and that single play was logged as three.
+    /// A real pause and resume looks the same from here and is also one play.
+    ///
+    /// Only entries closed as `stopped` qualify. One closed by a recording gap
+    /// stays closed (never stretched across the gap), and without a position
+    /// on both sides there is nothing to show it is the same play.
+    static func resumes(_ entry: MusicEntry, with track: PlayingTrack, progressMs: Int?) -> Bool {
+        guard entry.end == .stopped, key(entry) == key(track),
+              let p = progressMs, let last = entry.sightings?.last?.progressMs else { return false }
+        return p >= last - restartBackMs
+    }
+
     /// Closes an open entry at run time `closeT`: fills `ended_t`, `played_ms`
     /// and `end` from its sightings. Pure, so a later estimator can redo it.
     static func close(_ e: inout MusicEntry, at closeT: Int, cause: Cause) {
@@ -182,7 +200,16 @@ extension RunBuilder {
                     closeMusic(at: i, closeT: t, cause: .changed(nextProgressMs: playing ? progress : nil))
                     open[source] = nil
                 }
-                if playing {
+                // The latest entry from this source, if the player only went quiet on it.
+                let resumable = current == nil
+                    ? music.lastIndex(where: { $0.source == source })
+                        .flatMap { MusicLog.resumes(music[$0], with: track, progressMs: progress) ? $0 : nil }
+                    : nil
+                if playing, let i = resumable {
+                    reopenMusic(at: i)
+                    appendSighting(MusicSighting(t: t, progressMs: progress, playing: true), to: i)
+                    open[source] = i
+                } else if playing {
                     var e = MusicEntry(t: t, track: track, source: source)
                     e.startedT = progress.map { t - $0 }
                     e.sightings = [MusicSighting(t: t, progressMs: progress, playing: true)]

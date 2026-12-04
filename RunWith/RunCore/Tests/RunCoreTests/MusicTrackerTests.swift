@@ -98,6 +98,91 @@ final class MusicTrackerTests: XCTestCase {
         XCTAssertEqual(a.playedMs, 10_000)
     }
 
+    // MARK: A quiet report that the song outlives
+
+    /// The Spotify answers from a real 10-minute run (2026-12-04), where the
+    /// service said "nothing playing" for stretches while music played on.
+    /// One play of the first song was logged as three entries.
+    func testOnePlaySeenThroughFalseQuietReportsIsOneEntry() {
+        var b = RunBuilder(startedAt: start)
+        let a = 154_090, second = 219_493, third = 181_113
+        see(&b, "A", at: 0.745, p: 42_534, duration: a)      // already 42 s in at Start
+        see(&b, nil, at: 11.131)                             // 204 while it played
+        see(&b, "A", at: 21.583, p: 63_477, duration: a)
+        see(&b, nil, at: 31.706)                             // and again
+        see(&b, "A", at: 62.778, p: 104_581, duration: a)
+        see(&b, "A", at: 104.600, p: 146_400, duration: a)
+        see(&b, nil, at: 115.0)                              // by now it really had ended
+        see(&b, "B", at: 271.625, p: 33_317, duration: second)
+        see(&b, "B", at: 406.700, p: 168_400, duration: second)
+        see(&b, nil, at: 417.115)
+        see(&b, "C", at: 541.121, p: 82_845, duration: third)
+        let run = b.finish(at: start.addingTimeInterval(601.851))
+
+        XCTAssertEqual(run.music.map(\.title), ["Song A", "Song B", "Song C"])
+        let first = run.music[0]
+        XCTAssertEqual(first.sightings?.count, 4)
+        XCTAssertEqual(first.startedT, 745 - 42_534)
+        XCTAssertEqual(first.end, .completed)
+        XCTAssertEqual(first.endedT, 112_290)                // last seen + what was left of the song
+        // In-run play time: the whole stretch from Start to the song's end,
+        // to within the poll jitter. Not the 11 s of the first fragment.
+        XCTAssertEqual(Double(first.playedMs ?? 0), 112_290, accuracy: 500)
+    }
+
+    func testPauseThenQuietThenResumeIsOnePlayAndThePauseIsNotPlayTime() {
+        var b = RunBuilder(startedAt: start)
+        see(&b, "A", at: 0, p: 0)
+        see(&b, "A", at: 10, p: 10_000, playing: false)
+        see(&b, nil, at: 20)
+        see(&b, "A", at: 60, p: 10_000)                      // picked up where it stopped
+        see(&b, "A", at: 70, p: 20_000)
+        let run = b.finish(at: start.addingTimeInterval(80))
+        XCTAssertEqual(run.music.count, 1)
+        XCTAssertEqual(run.music[0].end, .runEnded)
+        XCTAssertEqual(run.music[0].playedMs, 30_000)        // 10 s + 10 s + 10 s to Stop; the 50 s pause is not in it
+    }
+
+    func testSameSongFromTheTopAfterQuietIsANewPlay() {
+        var b = RunBuilder(startedAt: start)
+        see(&b, "A", at: 0, p: 50_000)
+        see(&b, nil, at: 10)
+        see(&b, "A", at: 60, p: 3_000)                       // position went back: started again
+        let run = b.finish(at: start.addingTimeInterval(70))
+        XCTAssertEqual(run.music.count, 2)
+        XCTAssertEqual(run.music[0].end, .stopped)
+    }
+
+    func testDifferentSongAfterQuietDoesNotReopenTheOldOne() {
+        var b = RunBuilder(startedAt: start)
+        see(&b, "A", at: 0, p: 50_000)
+        see(&b, nil, at: 10)
+        see(&b, "B", at: 60, p: 70_000)
+        see(&b, nil, at: 70)
+        see(&b, "A", at: 120, p: 90_000)                     // A again, but B came between
+        let run = b.finish(at: start.addingTimeInterval(130))
+        XCTAssertEqual(run.music.map(\.title), ["Song A", "Song B", "Song A"])
+    }
+
+    func testQuietSongIsNotResumedWithoutAPositionOnBothSides() {
+        var b = RunBuilder(startedAt: start)
+        see(&b, "A", at: 0)
+        see(&b, nil, at: 10)
+        see(&b, "A", at: 60)
+        XCTAssertEqual(b.finish(at: start.addingTimeInterval(70)).music.count, 2)
+    }
+
+    func testSongLostToARecordingGapIsNotStretchedAcrossIt() {
+        var b = RunBuilder(startedAt: start)
+        see(&b, "A", at: 0, p: 0)
+        see(&b, "A", at: 10, p: 10_000)
+        b.resumeAfterGap()
+        see(&b, "A", at: 100, p: 100_000)                    // same play, but the recording has a hole
+        let run = b.finish(at: start.addingTimeInterval(110))
+        XCTAssertEqual(run.music.count, 2)
+        XCTAssertEqual(run.music[0].end, .lost)
+    }
+
     func testRecordingGapClosesOpenSongAsLostWhereLastSeen() {
         var b = RunBuilder(startedAt: start)
         see(&b, "A", at: 0, p: 0)

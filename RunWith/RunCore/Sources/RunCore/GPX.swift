@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationXML)
+import FoundationXML   // XMLParser lives here on Linux; a no-op on Apple platforms
+#endif
 
 // GPX 1.1 export/import (brief §7). Export forces the Run object to validate
 // against a real standard from day one. Import exists so recorded or
